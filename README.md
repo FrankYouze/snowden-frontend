@@ -14,37 +14,8 @@ A futuristic cyberpunk-themed cybersecurity training platform with OAuth authent
 
 ## Setup Instructions
 
-### 1. Supabase Setup
-
-1. Create a new project at [supabase.com](https://supabase.com)
-2. Go to Settings > API to get your project URL and anon key
-3. Copy `.env.example` to `.env` and fill in your Supabase credentials
-
 ### 2. OAuth Configuration
 
-#### GitHub OAuth:
-1. Go to GitHub Settings > Developer settings > OAuth Apps
-2. Click "New OAuth App"
-3. Fill in:
-   - Application name: `Snowden Labs`
-   - Homepage URL: `http://localhost:5173` (for development)
-   - Authorization callback URL: `https://your-project.supabase.co/auth/v1/callback`
-4. Copy the Client ID and Client Secret
-5. In Supabase Dashboard > Authentication > Providers > GitHub:
-   - Enable GitHub provider
-   - Add your Client ID and Client Secret
-
-#### Google OAuth:
-1. Go to [Google Cloud Console](https://console.cloud.google.com/)
-2. Create a new project or select existing one
-3. Enable Google+ API
-4. Go to Credentials > Create Credentials > OAuth 2.0 Client IDs
-5. Configure OAuth consent screen
-6. Add authorized redirect URIs: `https://your-project.supabase.co/auth/v1/callback`
-7. Copy Client ID and Client Secret
-8. In Supabase Dashboard > Authentication > Providers > Google:
-   - Enable Google provider
-   - Add your Client ID and Client Secret
 
 ### 3. Environment Variables
 
