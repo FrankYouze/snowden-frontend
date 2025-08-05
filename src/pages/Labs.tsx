@@ -1,7 +1,8 @@
 import React, { useState,useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Search, Filter, Play, Clock, Star, Users, Trophy, Zap } from 'lucide-react';
-import api from '../api'; // Adjust the import based on your project structure
+import apiClient from '../api'; // Adjust the import based on your project structure
+import axios from 'axios';
 
 const Labs: React.FC = () => {
   const [searchTerm, setSearchTerm] = useState('');
@@ -32,30 +33,51 @@ const Labs: React.FC = () => {
     }, []);
 
     const getLabs = () => {
-        api
-            .get("/labs")
-            .then((res) => res.data)
+        axios
+            .get("http://localhost:8000/labs")
+            .then((res) => 
+              
+               
+              res.data)
             .then((data) => {
-                setLabs(data);
-                console.log(data);
+
+// console.log(data);
+
+                 // Transform the data to convert tags string to array
+      const transformedData = Array.isArray(data) 
+        ? data.map(lab => ({
+            ...lab,
+            tags: typeof lab.tags === 'string' 
+              ? lab.tags.split(',').map((tag: string)  => tag.trim()) 
+              : lab.tags || []
+          }))
+        : [];
+               
+                // console.log("lab ids",transformedData[0].id);
+                setLabs(transformedData);
+                // console.log(data);
             })
-            .catch((err) => alert(err));
+            .catch((err) =>{ alert(err)
+
+              console.error("Error fetching labs:", err)
+            });
     };
 
 
 
 
   const categories = [
-    { id: 'all', name: 'All Categories', count: 47 },
-    { id: 'web', name: 'Web Exploitation', count: 15 },
-    { id: 'crypto', name: 'Cryptography', count: 12 },
-    { id: 'osint', name: 'OSINT', count: 8 },
-    { id: 'forensics', name: 'Digital Forensics', count: 7 },
-    { id: 'reverse', name: 'Reverse Engineering', count: 5 }
+    { id: 'all', name: 'All Categories', count: labs.length },
+    { id: 'web', name: 'Web Exploitation', count: labs.filter(lab => lab.category === 'web').length },
+    { id: 'crypto', name: 'Cryptography', count: labs.filter(lab => lab.category === 'crypto').length },
+    { id: 'osint', name: 'OSINT', count: labs.filter(lab => lab.category === 'osint').length },
+    { id: 'forensics', name: 'Digital Forensics', count: labs.filter(lab => lab.category === 'forensics').length },
+    { id: 'reverse', name: 'Reverse Engineering', count: labs.filter(lab => lab.category === 'reverse').length },
   ];
 
   const difficulties = [
     { id: 'all', name: 'All Levels' },
+    { id: 'Easy', name: 'Beginner', color: 'cyber-green' },
     { id: 'beginner', name: 'Beginner', color: 'cyber-green' },
     { id: 'intermediate', name: 'Intermediate', color: 'cyber-blue' },
     { id: 'advanced', name: 'Advanced', color: 'cyber-purple' },
@@ -144,19 +166,21 @@ const Labs: React.FC = () => {
   // ];
 
   const getDifficultyColor = (difficulty: string) => {
+    // console.log("diff ni",difficulty);
     const diff = difficulties.find(d => d.id === difficulty);
     return diff?.color || 'gray-400';
   };
 
-  const filteredLabs = labs.filter(lab => {
+  const filteredLabs = labs?.filter ?  labs.filter(lab => {
     const matchesSearch = lab.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
                          lab.description.toLowerCase().includes(searchTerm.toLowerCase()) ||
+    
                          lab.tags.some(tag => tag.toLowerCase().includes(searchTerm.toLowerCase()));
     const matchesCategory = selectedCategory === 'all' || lab.category === selectedCategory;
     const matchesDifficulty = selectedDifficulty === 'all' || lab.difficulty === selectedDifficulty;
     
     return matchesSearch && matchesCategory && matchesDifficulty;
-  });
+  }) : [];
 
   return (
     <div className="min-h-screen py-20 px-4">

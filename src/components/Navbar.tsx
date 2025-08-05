@@ -1,8 +1,11 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Shield, Menu, X, User } from 'lucide-react';
+import { useAuth } from '../contexts/AuthContext';
+// from {useAuth}
 
 const Navbar: React.FC = () => {
+  const { isAuthenticated, loading } = useAuth();
   const location = useLocation();
   const [isMenuOpen, setIsMenuOpen] = React.useState(false);
 
@@ -34,7 +37,7 @@ const Navbar: React.FC = () => {
               Home
             </Link>
             <Link
-              to="/labs"
+              to={isAuthenticated ? "/labs" : "/login"}
               className={`font-cyber transition-colors hover:text-cyber-blue ${
                 isActive('/labs') ? 'text-cyber-blue' : 'text-gray-300'
               }`}
@@ -42,7 +45,7 @@ const Navbar: React.FC = () => {
               Labs
             </Link>
             <Link
-              to="/tournament"
+              to={isAuthenticated ? "/tournament" : "/login"}
               className={`font-cyber transition-colors hover:text-cyber-blue ${
                 isActive('/tournament') ? 'text-cyber-blue' : 'text-gray-300'
               }`}
@@ -50,7 +53,7 @@ const Navbar: React.FC = () => {
               Tournament
             </Link>
             <Link
-              to="/dashboard"
+              to={isAuthenticated ? "/dashboard" : "/login"}
               className={`font-cyber transition-colors hover:text-cyber-blue ${
                 isActive('/dashboard') ? 'text-cyber-blue' : 'text-gray-300'
               }`}
@@ -60,6 +63,8 @@ const Navbar: React.FC = () => {
           </div>
 
           {/* Auth Section */}
+
+          
           <div className="hidden md:flex items-center gap-4">
             <Link
               to="/login"

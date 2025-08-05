@@ -1,8 +1,11 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Target, Trophy, Users, Zap, Star, Play, ChevronRight } from 'lucide-react';
+import { useAuth } from '../contexts/AuthContext';
 
 const LandingPage: React.FC = () => {
+  // const {isAuthenticated} = React.useContext(AuthContext);
+   const { isAuthenticated, loading } = useAuth();
   const benefits = [
     {
       icon: <Target className="w-8 h-8" />,
@@ -27,8 +30,8 @@ const LandingPage: React.FC = () => {
   ];
 
   const sponsors = [
-    { name: "CyberCorp", logo: "CC" },
-    { name: "SecureNet", logo: "SN" },
+    { name: "CyberCorp", logo: "YIT" },
+    { name: "SecureNet", logo: "DIT" },
     { name: "HackPro", logo: "HP" },
     { name: "CyberGuard", logo: "CG" },
     { name: "InfoSec", logo: "IS" },
@@ -62,14 +65,14 @@ const LandingPage: React.FC = () => {
           
           <div className="flex flex-col sm:flex-row gap-6 justify-center items-center animate-slide-up">
             <Link
-              to="/labs"
+              to={isAuthenticated ? "/tournament" : "/register"}
               className="bg-gradient-to-r from-cyber-blue to-cyber-purple px-8 py-4 rounded-lg font-orbitron font-bold text-lg hover:shadow-2xl hover:shadow-cyber-blue/50 transition-all transform hover:scale-105 flex items-center gap-2 group"
             >
               Join Tournament
               <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
             </Link>
             <Link
-              to="/labs"
+              to={isAuthenticated ? "/labs" : "/labs"}
               className="border-2 border-cyber-green px-8 py-4 rounded-lg font-orbitron font-bold text-lg text-cyber-green hover:bg-cyber-green hover:text-cyber-dark transition-all transform hover:scale-105 flex items-center gap-2 group"
             >
               <Play className="w-5 h-5" />
@@ -110,7 +113,8 @@ const LandingPage: React.FC = () => {
       <section className="py-20 px-4 bg-cyber-gray/30">
         <div className="max-w-6xl mx-auto">
           <h2 className="text-3xl font-orbitron font-bold text-center mb-12 text-cyber-purple">
-            Trusted by Industry Leaders
+            {/* Trusted by Industry Leaders */}
+            Our Honorable sponsors
           </h2>
           <div className="grid grid-cols-3 md:grid-cols-6 gap-8">
             {sponsors.map((sponsor, index) => (
@@ -167,7 +171,7 @@ const LandingPage: React.FC = () => {
             Join thousands of cybersecurity professionals advancing their skills at Snowden Labs.
           </p>
           <Link
-            to="/labs"
+            to={isAuthenticated ? "/labs" : "/register"}
             className="bg-gradient-to-r from-cyber-purple to-cyber-blue px-12 py-4 rounded-lg font-orbitron font-bold text-xl hover:shadow-2xl hover:shadow-cyber-purple/50 transition-all transform hover:scale-105 inline-flex items-center gap-3 group"
           >
             <Star className="w-6 h-6" />

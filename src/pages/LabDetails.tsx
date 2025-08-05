@@ -1,19 +1,22 @@
 import React, { useState } from 'react';
+// import axios from 'axios';
+
 import { useParams, useNavigate } from 'react-router-dom';
-import { 
-  ArrowLeft, 
-  Clock, 
-  Star, 
-  Users, 
-  Zap, 
-  Play, 
-  Eye, 
-  EyeOff, 
+import {
+  ArrowLeft,
+  Clock,
+  Star,
+  Users,
+  Zap,
+  Play,
+  Eye,
+  EyeOff,
   Trophy,
   Target,
   Shield,
   AlertTriangle
 } from 'lucide-react';
+import axios from 'axios';
 
 const LabDetails: React.FC = () => {
   const { id } = useParams();
@@ -76,9 +79,16 @@ This lab provides a safe, controlled environment to practice these techniques et
     }
   };
 
-  const handleStartLab = () => {
+  const handleStartLab = () => async () => {
     // In real app, this would initialize the lab environment
-    console.log('Starting lab:', lab.id);
+    console.log('Starting lab here:', id);
+  const resp = await axios.put(`http://localhost:8000/labs/start/${id}`, { userId: 1 });
+
+    if (resp.status === 200) {
+      console.log('Lab started successfully');
+      // navigate(resp.data.link);
+      window.open(resp.data.url, '_blank');
+    }
     // Could navigate to lab environment or show loading state
   };
 
@@ -111,11 +121,11 @@ This lab provides a safe, controlled environment to practice these techniques et
                   </div>
                 )}
               </div>
-              
+
               <h1 className="text-3xl font-orbitron font-bold text-white mb-4">
                 {lab.title}
               </h1>
-              
+
               <p className="text-gray-300 font-cyber text-lg mb-6">
                 {lab.description}
               </p>
@@ -144,14 +154,14 @@ This lab provides a safe, controlled environment to practice these techniques et
             {/* Start Lab Button */}
             <div className="lg:w-64">
               <button
-                onClick={handleStartLab}
+                onClick={handleStartLab()}
                 className="w-full bg-gradient-to-r from-cyber-green to-cyber-blue py-4 px-6 rounded-lg font-orbitron font-bold text-lg hover:shadow-lg hover:shadow-cyber-green/50 transition-all transform hover:scale-105 flex items-center justify-center gap-3 group mb-4"
               >
                 <Play className="w-6 h-6" />
-                Start Lab Now
+                Start Now
                 <ArrowLeft className="w-5 h-5 rotate-180 group-hover:translate-x-1 transition-transform" />
               </button>
-              
+
               <div className="text-center text-sm font-cyber text-gray-400">
                 <Shield className="w-4 h-4 inline mr-1" />
                 Safe, isolated environment
@@ -204,7 +214,7 @@ This lab provides a safe, controlled environment to practice these techniques et
                   {hintsVisible ? 'Hide Hints' : 'Show Hints'}
                 </button>
               </div>
-              
+
               {hintsVisible ? (
                 <div className="space-y-3">
                   {lab.hints.map((hint, index) => (
@@ -220,7 +230,7 @@ This lab provides a safe, controlled environment to practice these techniques et
                 </div>
               ) : (
                 <p className="text-gray-400 font-cyber text-sm">
-                  Click "Show Hints" to reveal helpful tips for completing this lab. 
+                  Click "Show Hints" to reveal helpful tips for completing this lab.
                   Try solving it on your own first!
                 </p>
               )}

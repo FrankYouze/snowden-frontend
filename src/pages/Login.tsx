@@ -1,8 +1,12 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Eye, EyeOff, Mail, Lock, Github, Chrome } from 'lucide-react';
+import { useAuth } from '../contexts/AuthContext';
+
+
 
 const SignIn: React.FC = () => {
+  const { loginWithGoogle, loginWithGitHub } = useAuth();
   const [showPassword, setShowPassword] = useState(false);
   const [formData, setFormData] = useState({
     email: '',
@@ -101,11 +105,15 @@ const SignIn: React.FC = () => {
 
           {/* Social Login */}
           <div className="grid grid-cols-2 gap-4">
-            <button className="flex items-center justify-center gap-2 bg-cyber-dark/50 border border-cyber-blue/30 rounded-lg py-3 font-cyber text-gray-300 hover:border-cyber-blue transition-all transform hover:scale-105">
+            <button className="flex items-center justify-center gap-2 bg-cyber-dark/50 border border-cyber-blue/30 rounded-lg py-3 font-cyber text-gray-300 hover:border-cyber-blue transition-all transform hover:scale-105"
+              onClick={loginWithGitHub}
+            >
               <Github className="w-5 h-5" />
               GitHub
             </button>
-            <button className="flex items-center justify-center gap-2 bg-cyber-dark/50 border border-cyber-blue/30 rounded-lg py-3 font-cyber text-gray-300 hover:border-cyber-blue transition-all transform hover:scale-105">
+            <button className="flex items-center justify-center gap-2 bg-cyber-dark/50 border border-cyber-blue/30 rounded-lg py-3 font-cyber text-gray-300 hover:border-cyber-blue transition-all transform hover:scale-105"
+            onClick={loginWithGoogle}
+            >
               <Chrome className="w-5 h-5" />
               Google
             </button>
@@ -115,7 +123,7 @@ const SignIn: React.FC = () => {
           <div className="text-center mt-8">
             <p className="text-gray-400 font-cyber">
               New to Snowden Labs?{' '}
-              <Link to="/signup" className="text-cyber-blue hover:text-cyber-purple transition-colors font-bold">
+              <Link to="/register" className="text-cyber-blue hover:text-cyber-purple transition-colors font-bold">
                 Create Account
               </Link>
             </p>

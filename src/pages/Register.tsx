@@ -159,7 +159,7 @@ const SignUp: React.FC = () => {
           <div className="text-center mt-8">
             <p className="text-gray-400 font-cyber">
               Already have an account?{' '}
-              <Link to="/signin" className="text-cyber-purple hover:text-cyber-blue transition-colors font-bold">
+              <Link to="/login" className="text-cyber-purple hover:text-cyber-blue transition-colors font-bold">
                 Sign In
               </Link>
             </p>
